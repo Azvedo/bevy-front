@@ -1,50 +1,53 @@
-# Welcome to your Expo app 👋
+# Bevy
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo móvel para organizar e encontrar **peladas de futebol**. Quem organiza cria a partida com local no mapa, data, vagas, nível e preço; quem quer jogar busca partidas, entra e acompanha as suas inscrições. Também é possível convocar prestadores de serviço para o evento.
 
-## Get started
+Este repositório contém o **front-end** do app (React Native + Expo). A API fica em um serviço separado, que não está neste repositório.
 
-1. Install dependencies
+## Funcionalidades
 
-   ```bash
-   npm install
-   ```
+- **Autenticação:** cadastro, login, recuperação de senha (envio e verificação de código, definição de nova senha) e renovação automática do token.
+- **Criação de partidas:** local escolhido no mapa, data e hora, número de vagas, nível (casual, amador ou semiprofissional), tipo de campo e custos.
+- **Busca e inscrição:** feed de partidas com filtros, entrada e saída de partidas.
+- **Minhas partidas:** partidas em que o usuário está inscrito e as que ele criou, com telas de detalhes separadas para jogador e organizador.
+- **Prestadores de serviço:** cadastro de serviços e busca de prestadores para convocar para uma partida.
+- **Pagamento:** interface de pagamento da inscrição (Pix e cartão de crédito).
+- **Perfil:** visualização do perfil em diferentes modos.
 
-2. Start the app
+## Tecnologias
 
-   ```bash
-   npx expo start
-   ```
+- [React Native](https://reactnative.dev/) e [Expo](https://expo.dev/) (SDK 54), com [Expo Router](https://docs.expo.dev/router/introduction/) para navegação
+- TypeScript
+- Axios (cliente HTTP, com interceptador para renovar o token)
+- `react-native-maps` e `expo-location` (mapa e localização)
+- `expo-secure-store` e AsyncStorage (armazenamento de tokens e dados locais)
 
-In the output, you'll find options to open the app in a
+## Estrutura
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+app/
+├── (auth)/      # login, cadastro e recuperação de senha
+├── (main)/      # home, busca, minhas partidas, detalhes e perfil
+└── screens/     # criação de partida e de serviço, busca de serviços e pagamento
+components/      # componentes reutilizáveis (mapa, tema, UI)
+services/        # chamadas à API (auth, eventos, busca, usuário)
+hooks/           # hooks de tema e esquema de cores
+constants/       # tema
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Como rodar
 
-## Learn more
+Pré-requisitos: [Node.js](https://nodejs.org/) e, para testar em um dispositivo, o app Expo Go ou um emulador Android/iOS.
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm install
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+No terminal do Expo, pressione `a` para abrir no Android, `i` para iOS ou `w` para web.
 
-## Join the community
+A URL base da API é definida em `services/api.ts`. Para rodar o app com dados, é preciso ter a API em execução e apontar essa URL para ela.
 
-Join our community of developers creating universal apps.
+## Equipe
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Projeto desenvolvido em equipe. Rafael Alves ([Azvedo](https://github.com/Azvedo)) foi responsável por grande parte do front-end. Também contribuíram [iianmelo](https://github.com/iianmelo), [JoaoFellows](https://github.com/JoaoFellows) e [mbl-cin](https://github.com/mbl-cin).
