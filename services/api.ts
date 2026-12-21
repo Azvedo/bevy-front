@@ -21,13 +21,11 @@ api.interceptors.response.use(
             try {
                 // Faz refresh do token
                 const refreshToken = await SecureStore.getItemAsync('user_refresh_token');
-                console.log('Refresh token obtido:', refreshToken);
                 const { data } = await axios.get('https://bevy-api.onrender.com/auth/refresh-token', {
                     headers: {
                         Authorization: `Bearer ${refreshToken}`,
                     },
                 });
-                console.log('Novo token obtido via refresh:', data);
                 // Salva o novo token
                 await SecureStore.setItemAsync('user_token', data);            
                 // Atualiza o header da requisição original

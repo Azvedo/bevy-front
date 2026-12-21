@@ -59,12 +59,8 @@ export default function SignUp({ onLogin }: SignUpProps) {
             router.replace("/(auth)/login");
         } catch (error) {
             if (error && typeof error === 'object' && 'response' in error) {
-                // O servidor respondeu com status 400
-                console.log('----------------ERRO 400----------------');
-                console.log('Dados que enviei:', { nome: name, email, telefone: phoneNumber, senha: password }); // Confira se está enviando o que acha que está
-                console.log('RESPOSTA DO SERVIDOR:', (error as any).response.data); // <--- AQUI ESTÁ A RESPOSTA MÁGICA
-                console.log('----------------------------------------');
-
+                // O servidor respondeu com erro (ex.: 400)
+                console.log('Resposta do servidor:', (error as any).response.data);
             } else {
                 console.error('Erro genérico:', error);
             }
